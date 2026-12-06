@@ -1,27 +1,28 @@
 import pandas as pd
 
-file_name = input("Enter CSV file name (for example, sample_data.csv): ")
-group_column = input("Enter grouping column (for example, Department): ")
-numeric_column = input("Enter numeric column to clean (for example, Salary): ")
+n = int(input().strip())
+records = []
 
-df = pd.read_csv(file_name)
+for _ in range(n):
+    category, value = input().split()
+    records.append({
+        "Category": category,
+        "Value": None if value.upper() == "NA" else value
+    })
 
-if group_column not in df.columns or numeric_column not in df.columns:
-    raise ValueError("The entered column name was not found in the CSV file.")
+df = pd.DataFrame(records)
+df["Value"] = pd.to_numeric(df["Value"], errors="coerce")
 
-df[numeric_column] = pd.to_numeric(df[numeric_column], errors="coerce")
-overall_mean = df[numeric_column].mean()
+missing_count = int(df["Value"].isna().sum())
 
-if pd.isna(overall_mean):
-    raise ValueError("The selected numeric column has no valid values.")
+category_means = df.groupby("Category")["Value"].transform("mean")
+df["Value"] = df["Value"].fillna(category_means)
 
-group_means = df.groupby(group_column)[numeric_column].transform("mean")
-df[numeric_column] = df[numeric_column].fillna(group_means)
-df[numeric_column] = df[numeric_column].fillna(overall_mean)
+print("Missing values filled:", missing_count)
+print("Category averages:")
+averages = df.groupby("Category")["Value"].mean().sort_index()
+for category, average in averages.items():
+    print(f"{category}: {average:.2f}")
 
-output_file = "cleaned_data.csv"
-df.to_csv(output_file, index=False)
-
-print("\nCleaned data:")
-print(df.to_string(index=False))
-print(f"\nCleaned file saved as {output_file}")
+df.to_csv("cleaned_data.csv", index=False)
+print("Cleaned data saved to cleaned_data.csv")
