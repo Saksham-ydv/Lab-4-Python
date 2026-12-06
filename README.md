@@ -178,3 +178,16 @@ Cleaned data saved to cleaned_data.csv
 
 - `sample_data.csv` contains the input records for FPL21 Sample 1.
 - `cleaned_data.csv` contains the result after filling the missing values.
+
+## Student Details
+
+**Name:** Saksham Yadav  
+**Course:** B.Tech Computer Science and Engineering  
+**University:** K.R. Mangalam University
+
+## Contact
+
+- **GitHub:** [Saksham-ydv](https://github.com/Saksham-ydv)
+- **LinkedIn:** [Saksham Yadav](https://www.linkedin.com/in/saksham-yadav-0a0970419/)
+- **College Email:** 2601010017@krmu.edu.in
+- **Personal Email:** sakshamydv2008@gmail.com
