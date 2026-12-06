@@ -1,17 +1,19 @@
 import numpy as np
 
-n = int(input("Enter number of elements: "))
-values = list(map(float, input(f"Enter {n} numbers separated by spaces: ").split()))
+n = int(input().strip())
+numbers = list(map(int, input().split()))
 
-if len(values) != n:
-    raise ValueError(f"Please enter exactly {n} numbers.")
+if not 2 <= n <= 100:
+    raise ValueError("n must be between 2 and 100.")
+if len(numbers) != n:
+    raise ValueError(f"Expected exactly {n} integers.")
 
-arr = np.array(values)
+arr = np.array(numbers, dtype=int)
 
-print("\nArray:", arr)
-print("Sum:", np.sum(arr))
-print("Mean:", np.mean(arr))
 print("Maximum:", np.max(arr))
 print("Minimum:", np.min(arr))
-print("Standard deviation:", np.std(arr))
-print("Sorted array:", np.sort(arr))
+print("Mean:", f"{np.mean(arr):.2f}")
+print("Elements at indices 1, 3, 5, ...:", arr[1::2])
+
+result = arr + 5
+print("Array after adding 5:", result)
