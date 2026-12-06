@@ -1,9 +1,8 @@
-Employee,Department,Salary
-Aarav,Sales,50000
-Diya,Sales,
-Kabir,Sales,60000
-Meera,IT,70000
-Rohan,IT,
-Isha,HR,45000
-Arjun,HR,50000
-Anaya,HR,
+Category,Value
+Fruit,10
+Fruit,NA
+Fruit,20
+Grain,30
+Grain,NA
+Vegetable,15
+Vegetable,25
