@@ -201,4 +201,8 @@ Z: 8.00
 Cleaned data saved to cleaned_data.csv
 ```
 
-The included `sample_data.csv` is an example of the cleaned input/output format. Running FPL21.py creates or overwrites `cleaned_data.csv`.
+## CSV examples
+
+- `sample_data.csv` contains the same records as FPL21 Sample 1 in CSV form for reference.
+- `cleaned_data.csv` shows the corresponding cleaned records after the missing values are filled.
+- FPL21 follows the assessment's console input format; it reads the `n` records from the terminal and writes the output file `cleaned_data.csv`.
