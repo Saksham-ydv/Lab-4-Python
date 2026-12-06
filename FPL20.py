@@ -1,25 +1,26 @@
 import pandas as pd
 
-n = int(input("Enter number of students: "))
+n = int(input().strip())
 records = []
 
-for i in range(n):
-    name = input(f"Enter name of student {i + 1}: ")
-    marks = float(input(f"Enter marks of {name}: "))
-    records.append({"Name": name, "Marks": marks})
+for _ in range(n):
+    name, marks, attendance = input().split()
+    records.append({
+        "Name": name,
+        "Marks": float(marks),
+        "Attendance": float(attendance)
+    })
 
 df = pd.DataFrame(records)
-threshold = float(input("Enter minimum marks to qualify: "))
 
-qualified = df[df["Marks"] >= threshold].sort_values(
-    by="Marks", ascending=False
-)
+eligible = df[(df["Marks"] >= 60) & (df["Attendance"] >= 75)]
+eligible = eligible.sort_values(
+    by=["Marks", "Name"],
+    ascending=[False, True]
+).reset_index(drop=True)
 
-print("\nAll students:")
-print(df.to_string(index=False))
-
-print("\nStudents meeting the threshold (highest marks first):")
-if qualified.empty:
-    print("No students qualified.")
+if eligible.empty:
+    print("No Eligible Students")
 else:
-    print(qualified.to_string(index=False))
+    print(eligible.to_string(index=False))
+    print("Total Eligible Students:", len(eligible))
